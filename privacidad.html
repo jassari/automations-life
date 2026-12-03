@@ -21,7 +21,7 @@
     .logo { text-decoration: none; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; display: inline-flex; align-items: center; gap: 0.45rem; }
     .logo em { color: var(--primary); font-style: normal; }
     .logo strong { color: var(--text); }
-    .logo-icon { width: 1.75rem; height: auto; flex-shrink: 0; }
+    .logo-icon { width: 2rem; height: auto; flex-shrink: 0; }
     .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .lang-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
@@ -36,12 +36,14 @@
     footer { text-align: center; padding: 1.5rem 6%; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
     .lang { display: none; }
     .lang.active { display: block; }
+    header .logo-icon { width: 2.15rem; }
+    @media (min-width: 390px) { header .logo-icon { width: 2.3rem; } }
   </style>
 </head>
 <body>
   <header>
     <a href="index.html" class="logo">
-      <img class="logo-icon" src="images/logo.webp" alt="" width="128" height="94" />
+      <img class="logo-icon" src="images/logo-circle.webp" alt="" width="512" height="512" />
       <span><em>Automations</em><strong>.life</strong></span>
     </a>
     <div class="lang-toggle">
