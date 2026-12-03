@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>Política de privacidad | Automations.life</title>
   <meta name="description" content="Política de privacidad de Automations.life." />
   <style>
@@ -18,7 +21,7 @@
     .logo { text-decoration: none; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; display: inline-flex; align-items: center; gap: 0.45rem; }
     .logo em { color: var(--primary); font-style: normal; }
     .logo strong { color: var(--text); }
-    .logo-icon { width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); font-size: 0.85rem; font-weight: 900; font-style: normal; }
+    .logo-icon { width: 1.75rem; height: auto; flex-shrink: 0; }
     .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .lang-btn { background: transparent; border: none; color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
@@ -38,8 +41,8 @@
 <body>
   <header>
     <a href="index.html" class="logo">
-      <span class="logo-icon" aria-hidden="true">A</span>
-      <em>automations</em><strong>.life</strong>
+      <img class="logo-icon" src="images/logo.webp" alt="" width="128" height="94" />
+      <em>Automations</em><strong>.life</strong>
     </a>
     <div class="lang-toggle">
       <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
