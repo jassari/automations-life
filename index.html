@@ -93,9 +93,9 @@
 
     /* En la cabecera el logo va más grande, para que se aprecie; crece con el ancho de la pantalla */
     nav .logo-icon { width: 1.9rem; }
-    @media (min-width: 360px)  { nav .logo-icon { width: 2rem; } }
-    @media (min-width: 390px)  { nav .logo-icon { width: 2.25rem; } }
-    @media (min-width: 1024px) { nav .logo-icon { width: 2.6rem; } }
+    @media (min-width: 360px)  { nav .logo-icon { width: 4rem; } }
+    @media (min-width: 390px)  { nav .logo-icon { width: 4.25rem; } }
+    @media (min-width: 1024px) { nav .logo-icon { width: 4.6rem; } }
     @media (max-width: 359px)  { nav .logo { font-size: 0.95rem; } nav .lang-btn { padding-inline: 0.4rem; } }
 
     /* Links — ocultos en móvil, visibles en desktop */
@@ -561,6 +561,31 @@
       opacity: 0.22;
     }
 
+    /* ============================================================
+       AUTOMATIONS RETAIL — bloque destacado y su página (móvil primero)
+    ============================================================ */
+    .retail { padding: 4rem var(--side-padding); text-align: center; background: linear-gradient(180deg, var(--color-card), var(--color-bg)); border-top: 1px solid var(--color-border); }
+    .retail-title { font-size: 2rem; font-weight: 900; line-height: 1.15; letter-spacing: -1px; margin-bottom: 1rem; overflow-wrap: anywhere; }
+    .retail-title .accent { background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .retail-lead { color: var(--color-muted); max-width: 640px; margin: 0 auto 2rem; }
+    .badge { display: inline-block; margin-bottom: 1rem; padding: .3rem .9rem; border-radius: 2rem; background: rgba(154,60,245,.12); color: #7B2CBF; font-size: .85rem; font-weight: 800; }
+    .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 960px; margin: 0 auto 2rem; text-align: left; }
+    @media (min-width: 768px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } .retail-title { font-size: 3rem; } }
+    .card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 18px; padding: 1.4rem; }
+    .card h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+    .card ul { padding-left: 1.1rem; color: var(--color-muted); }
+    .card p { color: var(--color-muted); }
+    .retail-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; }
+    .btn-primary, .btn-secondary { display: inline-block; max-width: 100%; }
+    .btn-secondary { padding: .85rem 1.6rem; border-radius: 10px; border: 1px solid var(--color-primary); color: var(--color-primary); font-weight: 800; text-decoration: none; text-align: center; }
+    .demo { max-width: 24rem; margin: 0 auto 2rem; display: flex; flex-direction: column; gap: .5rem; text-align: left; }
+    .demo div { max-width: 90%; padding: .6rem .9rem; border-radius: 14px; background: var(--color-bg); border: 1px solid var(--color-border); }
+    .demo div.me { align-self: flex-end; background: rgba(154,60,245,.12); }
+    .faq { max-width: 640px; margin: 0 auto 2rem; text-align: left; }
+    .faq details { border-bottom: 1px solid var(--color-border); }
+    .faq summary { min-height: 2.75rem; padding: .8rem 0; font-weight: 800; cursor: pointer; }
+    .faq p { color: var(--color-muted); padding-bottom: .9rem; }
+    footer { padding-bottom: 6rem; }
   </style>
 </head>
 <body>
@@ -570,13 +595,14 @@
   ============================================================ -->
   <nav>
     <a href="#" class="logo">
-      <img class="logo-icon" src="images/logo-circle-web.webp" alt="" width="512" height="512" />
+      <img class="logo-icon" src="images/logo.webp" alt="" width="512" height="512" />
       <span><em>Automations</em><strong>.life</strong></span>
     </a>
 
     <!-- Links — visibles solo en desktop (ver CSS) -->
     <ul class="nav-links">
       <li><a href="#" data-es="Inicio"         data-en="Home">Inicio</a></li>
+      <li><a href="retail.html">Retail</a></li>
       <li><a href="#como-funciona" data-es="Cómo empezar" data-en="How to start">Cómo empezar</a></li>
       <li><a href="#soluciones"    data-es="Agentes"       data-en="Agents">Agentes</a></li>
       <li><a href="#precios"       data-es="Precios"       data-en="Pricing">Precios</a></li>
@@ -620,6 +646,7 @@
 
     <!-- Botones -->
     <div class="hero-btns">
+      <a class="btn-secondary" href="retail.html" data-es="{producto} para {tiendas}" data-en="Automations Retail for stores">Automations Retail para almacenes</a>
       <a href="https://wa.me/573233864086" target="_blank" rel="noopener" class="btn-primary">
         <i class="fa-brands fa-whatsapp"></i> <span class="cta-text" data-es="Hablar con un asesor" data-en="Talk to an advisor">Hablar con un asesor</span>
       </a>
@@ -655,6 +682,24 @@
 
   </section>
 
+
+
+  <!-- ============================================================
+       AUTOMATIONS RETAIL — destacado
+  ============================================================ -->
+  <section class="retail" id="retail">
+    <span class="badge" data-es="Para el comercio {detal}" data-en="For retail stores">Para el comercio al detal</span>
+    <h2 class="retail-title"><span class="accent">Automations Retail</span></h2>
+    <p class="retail-lead" data-es="Tu {tienda} responde con tu inventario: qué hay, cuánto cuesta y cuántos quedan. Cotiza y le entrega la venta a tu vendedor." data-en="Your store answers with your inventory: what you have, how much it costs and how many are left. It quotes and hands the sale to your salesperson.">Tu almacén responde con tu inventario: qué hay, cuánto cuesta y cuántos quedan. Cotiza y le entrega la venta a tu vendedor.</p>
+    <div class="cards">
+      <div class="card"><h3 data-es="Para tus clientes" data-en="For your customers">Para tus clientes</h3><ul><li data-es="Respuesta por chat a cualquier hora" data-en="Chat answers at any hour">Respuesta por chat a cualquier hora</li><li data-es="Precio y existencias de tu inventario" data-en="Price and stock from your inventory">Precio y existencias de tu inventario</li><li data-es="Cotización y pedido en la conversación" data-en="Quote and order inside the conversation">Cotización y pedido en la conversación</li></ul></div>
+      <div class="card"><h3 data-es="Para tu equipo" data-en="For your team">Para tu equipo</h3><ul><li data-es="Bandeja para atender a quien necesite una persona" data-en="Inbox for whoever needs a person">Bandeja para atender a quien necesite una persona</li><li data-es="Métricas y calificación de clientes" data-en="Metrics and customer rating">Métricas y calificación de clientes</li><li data-es="Catálogos y manuales con búsqueda" data-en="Searchable catalogs and manuals">Catálogos y manuales con búsqueda</li></ul></div>
+      <div class="card"><h3 data-es="Para tu inventario" data-en="For your inventory">Para tu inventario</h3><ul><li data-es="Usa el nuestro o conéctalo con Siigo" data-en="Use ours or connect it to Siigo">Usa el nuestro o conéctalo con Siigo</li><li data-es="Fotos y enlaces por producto" data-en="Photos and links per product">Fotos y enlaces por producto</li><li data-es="En repuestos: marca y modelo al que le sirve" data-en="In spare parts: the brand and model it fits">En repuestos: marca y modelo al que le sirve</li></ul></div>
+    </div>
+    <div class="retail-btns">
+      <a class="btn-primary" href="retail.html" data-es="Conocer Automations Retail" data-en="Discover Automations Retail">Conocer Automations Retail</a>
+    </div>
+  </section>
 
   <!-- ============================================================
        SOLUCIONES
@@ -1037,6 +1082,7 @@
 
     <!-- Links legales — agrega o quita según necesidad -->
     <div class="footer-links">
+      <a href="retail.html">Automations Retail</a>
       <a href="privacidad.html" data-es="Privacidad"        data-en="Privacy">Privacidad</a>
       <a href="#" data-es="Términos de uso"   data-en="Terms of use">Términos de uso</a>
       <a href="#" data-es="Contacto"          data-en="Contact">Contacto</a>
@@ -1052,6 +1098,7 @@
        Recorre todos los elementos con data-es / data-en
        y reemplaza el texto según el idioma seleccionado.
   ============================================================ -->
+  <script src="paises.js"></script>
   <script>
     const titles = {
       es: 'Automations.life | Agentes de IA para tu negocio',
@@ -1064,15 +1111,19 @@
 
     function setLang(lang, btn) {
       document.querySelectorAll('[data-es]').forEach(el => {
-        el.textContent = el.getAttribute('data-' + lang);
+        el.textContent = window.AL ? AL.fill(el.getAttribute('data-' + lang)) : el.getAttribute('data-' + lang);
       });
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.documentElement.lang = lang;
       document.title = titles[lang];
-      document.querySelector('meta[name="description"]').setAttribute('content', descriptions[lang]);
+      document.querySelector('meta[name="description"]').setAttribute('content', window.AL ? AL.fill(descriptions[lang]) : descriptions[lang]);
+      try { localStorage.setItem('al_lang', lang); } catch (e) {}
+      document.dispatchEvent(new Event('al:lang'));
     }
+    try { if (localStorage.getItem('al_lang') === 'en') setLang('en', document.querySelectorAll('.lang-btn')[1]); } catch (e) {}
   </script>
+  <script src="chat.js"></script>
 
 </body>
 </html>
